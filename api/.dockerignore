@@ -1,0 +1,11 @@
+.env
+*.pem
+__pycache__
+.git
+.vscode
+.idea
+.mypy_cache
+.ruff_cache
+.pytest_cache
+tests/
+*.md

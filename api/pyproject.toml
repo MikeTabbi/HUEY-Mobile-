@@ -1,0 +1,81 @@
+[project]
+name = "huey-api"
+version = "0.1.0"
+description = "HUEY — University Workforce & Community Service Platform API"
+requires-python = ">=3.12"
+dependencies = [
+    # ── Web Framework ────────────────────────────────
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "python-multipart>=0.0.9",     # File uploads
+
+    # ── Database ─────────────────────────────────────
+    "sqlalchemy[asyncio]>=2.0.30",
+    "asyncpg>=0.29.0",             # Async PostgreSQL driver
+    "alembic>=1.13.0",             # Schema migrations
+    "greenlet>=3.0.0",             # Required by SQLAlchemy async
+
+    # ── Authentication ───────────────────────────────
+    "python-jose[cryptography]>=3.3.0",   # JWT creation + validation
+    "passlib[bcrypt]>=1.7.4",             # Password hashing
+    "python3-saml>=1.16.0",              # SAML 2.0 SSO
+
+    # ── Cache / Queue ────────────────────────────────
+    "redis[hiredis]>=5.0.0",       # Redis client with C parser
+    "celery[redis]>=5.4.0",        # Background task queue
+
+    # ── Real-time ────────────────────────────────────
+    "python-socketio>=5.11.0",     # Socket.IO server
+    "aiohttp>=3.9.0",              # Async HTTP (Socket.IO transport)
+
+    # ── Validation / Config ──────────────────────────
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",    # Environment variable config
+    "email-validator>=2.1.0",      # Email validation in Pydantic
+
+    # ── File Storage ─────────────────────────────────
+    "boto3>=1.34.0",               # S3-compatible SDK (MinIO)
+
+    # ── Security ─────────────────────────────────────
+    "slowapi>=0.1.9",              # Rate limiting
+    "bleach>=6.1.0",               # HTML sanitization
+
+    # ── PDF Generation ───────────────────────────────
+    "weasyprint>=62.0",            # HTML-to-PDF for timesheets + transcripts
+
+    # ── Logging ──────────────────────────────────────
+    "structlog>=24.2.0",           # Structured JSON logging
+
+    # ── Email ────────────────────────────────────────
+    "fastapi-mail>=1.4.0",         # Transactional email
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "httpx>=0.27.0",               # Async test client
+    "ruff>=0.4.0",                 # Linter + formatter
+    "mypy>=1.10.0",                # Type checker
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "S", "B"]
+ignore = ["S101"]  # Allow assert in tests
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]

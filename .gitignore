@@ -1,0 +1,84 @@
+# ─────────────────────────────────────────────
+# HUEY Mobile — monorepo .gitignore
+# Covers /api (Python/FastAPI) and /mobile (Expo/RN)
+# ─────────────────────────────────────────────
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*.suo
+
+# Env & secrets — NEVER commit real .env files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# ─── Python (/api) ───
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.eggs/
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+ENV/
+env/
+.tox/
+celerybeat-schedule*
+celerybeat.pid
+
+# ─── Node / Expo (/mobile) ───
+node_modules/
+.expo/
+.expo-shared/
+dist/
+web-build/
+*.tsbuildinfo
+.npm
+.yarn-integrity
+
+# Expo / EAS build artifacts & credentials
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+ios/
+android/
+*.ipa
+*.apk
+*.aab
+
+# ─── Docker & local data ───
+data/
+volumes/
+postgres-data/
+redis-data/
+minio-data/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Misc
+.history/
